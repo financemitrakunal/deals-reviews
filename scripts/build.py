@@ -72,8 +72,8 @@ def product_cards(products):
             f"<h3>{html.escape(str(p['name']))}</h3>"
             f'<p class="meta">{html.escape(str(p.get("category", "")))} · {label}</p>'
             f"{score_html}<p>{summary}</p>"
-            f'<p><a href="{link}" rel="sponsored nofollow">View on Amazon.in</a> '
-            "<span>(paid link)</span></p></article>"
+            f'<p><a class="btn" href="{link}" rel="sponsored nofollow">View on Amazon.in</a>'
+            '<span class="paid">(paid link)</span></p></article>'
         )
     return "\n".join(cards)
 
@@ -111,23 +111,24 @@ def render(config, slug, title, description, body, mode):
 <link rel="stylesheet" href="{base}/assets/style.css">
 </head>
 <body>
-<header class="site-header">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
 <p class="brand"><a href="{base}/">{brand}</a> <span>Deals &amp; Reviews</span></p>
-<nav>{nav}</nav>
-</header>
-<main>
+<nav aria-label="Main">{nav}</nav>
+</div></header>
+<main id="main">
 <p class="disclosure">{DISCLOSURE}</p>
 <h1>{html.escape(title)}</h1>
 {body}
 </main>
-<footer>
+<footer><div class="footer-inner">
 <p>{DISCLOSURE}</p>
 <p><a href="{base}/affiliate-disclosure/">Affiliate Disclosure</a> ·
 <a href="{base}/privacy-policy/">Privacy Policy</a> ·
 <a href="{base}/terms/">Terms</a> ·
 <a href="{base}/contact/">Contact</a></p>
 <p>Independent research. Commission never affects our ranking.</p>
-</footer>
+</div></footer>
 </body>
 </html>
 """
@@ -156,7 +157,7 @@ def main():
     urls = []
     for slug, title, description in PAGES:
         fragment = (ROOT / "content" / f"{slug or 'home'}.html").read_text(encoding="utf-8")
-        fragment = fragment.replace("{{product_cards}}", cards)
+        fragment = fragment.replace("{{product_cards}}", f'<div class="grid">{cards}</div>')
         page = render(config, slug, title, description, fragment, args.mode)
         target = OUT / slug / "index.html" if slug else OUT / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
