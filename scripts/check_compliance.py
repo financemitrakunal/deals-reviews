@@ -99,7 +99,15 @@ def main():
         for term in BANNED_PRODUCT_TERMS:
             if term in text:
                 errors.append(f"{where}: banned category term '{term}'")
-        link = str(p.get("affiliate_link", ""))
+        link = str(p.get("affiliate_link", "") or "")
+        if not link:
+            # Draft candidates may await the owner's verified link; they can
+            # never be published in this state.
+            if p.get("status") == "published":
+                errors.append(f"{where}: published product needs owner's affiliate_link")
+            if args.mode == "production":
+                errors.append(f"{where}: draft candidate pending verified link blocks production")
+            continue
         allowed_links.add(link)
         parsed = urlparse(link)
         if parsed.hostname not in ("amazon.in", "www.amazon.in"):

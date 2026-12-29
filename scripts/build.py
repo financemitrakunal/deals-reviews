@@ -49,34 +49,61 @@ def load_yaml(path):
         return yaml.safe_load(fh) or {}
 
 
+def _esc(v):
+    return html.escape(str(v or ""))
+
+
 def product_cards(products):
-    published = [p for p in products if p.get("status") == "published"]
-    if not published:
+    cards = []
+    for p in products:
+        status = p.get("status")
+        if status not in ("published", "draft"):
+            continue
+        label = "Hands-on" if p.get("tested") else "Research-based, not tested by us"
+        score = p.get("score") or {}
+        total = sum(v for v in score.values() if isinstance(v, (int, float)))
+        score_html = f'<p class="score">Our score: {total:g} / 100</p>' if score else ""
+        theme = f'<p class="theme">{_esc(p.get("theme"))}</p>' if p.get("theme") else ""
+        hook = f'<p class="hook">{_esc(p.get("hook"))}</p>' if p.get("hook") else ""
+        details = ""
+        if p.get("who_buy"):
+            drawbacks = "".join(f"<li>{_esc(d)}</li>" for d in p.get("drawbacks") or [])
+            sources = "".join(
+                f'<li><a href="{_esc(u)}" rel="nofollow">Research source</a></li>'
+                for u in p.get("sources") or []
+            )
+            details = (
+                "<details><summary>Who should buy, who should skip, and the drawbacks</summary>"
+                f"<p><strong>Who should buy:</strong> {_esc(p.get('who_buy'))}</p>"
+                f"<p><strong>Who should skip:</strong> {_esc(p.get('who_skip'))}</p>"
+                f"<p><strong>Drawbacks:</strong></p><ul>{drawbacks}</ul>"
+                f"<p><strong>Simpler alternative:</strong> {_esc(p.get('alternative'))}</p>"
+                f"<p><strong>{_esc(p.get('need_question'))}</strong></p>"
+                f"<p><strong>Sources:</strong></p><ul>{sources}</ul></details>"
+            )
+        if status == "published":
+            # affiliate_link is emitted verbatim, exactly as the owner supplied it.
+            link = html.escape(str(p["affiliate_link"]), quote=True)
+            action = (
+                f'<p><a class="btn" href="{link}" rel="sponsored nofollow">View on Amazon.in</a>'
+                '<span class="paid">(paid link)</span></p>'
+            )
+        else:
+            action = '<p class="pending">Owner review draft: affiliate link pending verification.</p>'
+        cards.append(
+            '<article class="card">'
+            f"{theme}<h3>{_esc(p['name'])}</h3>"
+            f'<p class="meta">{_esc(p.get("category"))} · {label}</p>'
+            f"{score_html}{hook}<p>{_esc(p.get('summary'))}</p>{details}{action}</article>"
+        )
+    if not cards:
         return (
             '<div class="empty"><p><strong>No picks published yet.</strong></p>'
             "<p>We publish a pick only after research is complete: who should "
             "buy, who should skip, at least two drawbacks, and whether you "
             "need it at all. Please check back.</p></div>"
         )
-    cards = []
-    for p in published:
-        label = "Hands-on" if p.get("tested") else "Research-based, not tested by us"
-        score = p.get("score") or {}
-        total = sum(v for v in score.values() if isinstance(v, (int, float)))
-        score_html = f'<p class="score">Our score: {total:g} / 100</p>' if score else ""
-        summary = html.escape(str(p.get("summary", "")))
-        # affiliate_link is emitted verbatim, exactly as the owner supplied it.
-        link = html.escape(str(p["affiliate_link"]), quote=True)
-        cards.append(
-            '<article class="card">'
-            f"<h3>{html.escape(str(p['name']))}</h3>"
-            f'<p class="meta">{html.escape(str(p.get("category", "")))} · {label}</p>'
-            f"{score_html}<p>{summary}</p>"
-            f'<p><a class="btn" href="{link}" rel="sponsored nofollow">View on Amazon.in</a>'
-            '<span class="paid">(paid link)</span></p></article>'
-        )
     return "\n".join(cards)
-
 
 def render(config, slug, title, description, body, mode):
     base = config["base_path"].rstrip("/")

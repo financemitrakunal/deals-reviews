@@ -1,23 +1,181 @@
-# Products are added ONLY by the site owner.
-# affiliate_link must be pasted exactly as supplied by Amazon Associates.
-# Never build, edit, shorten, redirect or cloak a link, and never click it to test it.
-#
-# Example shape (keep commented until real products are supplied):
-# products:
-#   - name: ""
-#     slug: ""
-#     affiliate_link: ""
-#     category: ""
-#     my_notes: ""
-#     tested: false
-#     status: draft        # draft | published
-#     summary: ""
-#     sources: []          # manufacturer / independent testing URLs
-#     score:
-#       need: 0            # /30
-#       value_running_cost: 0  # /25
-#       reliability_warranty: 0  # /20
-#       safety_ease: 0     # /15
-#       evidence: 0        # /10
-#     last_reviewed: ""
-products: []
+# Draft candidate picks researched 2026-12-29 (New Year resolution / winter themes).
+# affiliate_link is intentionally EMPTY: the owner generates each link in Amazon
+# Associates with store ID financemitr0d-21, verifies it in the link checker,
+# and pastes it here unchanged. Never build, edit, shorten or click a link.
+# Change status to published only after the verified link is pasted.
+products:
+- name: Boldfit Mini Loop Resistance Bands, Set of 5
+  slug: boldfit-mini-loop-resistance-bands
+  theme: 'New Year resolution: move more at home'
+  hook: The smallest gym you will ever own fits in a drawer. But will five colour-coded loops survive your February
+    motivation?
+  summary: Manufacturer describes five natural-latex mini loop bands from extra light to extra heavy with a carry
+    bag. A low-space way to add resistance to home workouts without buying machines first.
+  who_buy: Beginners restarting exercise at home, travellers, and anyone who wants progressive resistance without
+    dumbbells.
+  who_skip: Anyone needing heavy strength loads, or with latex sensitivity. Check material before buying.
+  drawbacks:
+  - 'Latex bands are consumables: they can lose elasticity or tear over time, and no manufacturer warranty was found
+    in research.'
+  - Resistance levels are approximate, so progress by band colour and repetitions, not by a printed number.
+  alternative: Bodyweight exercise and a sturdy chair cost nothing and cover many beginner movements.
+  need_question: Do you need this at all? If you already own dumbbells or a gym membership you actually use, probably
+    not.
+  category: Fitness gear
+  score:
+    need: 26
+    value_running_cost: 22
+    reliability_warranty: 10
+    safety_ease: 12
+    evidence: 7
+  sources:
+  - https://www.boldfit.com/products/boldfit-resistance-bands-mini-loop-set-of-5-perfect-for-toning-home-workout-carry-bag-included?variant=39295454871639
+  affiliate_link: ''
+  my_notes: ''
+  tested: false
+  status: draft
+  last_reviewed: '2026-12-29'
+- name: Boldfit Butterfly Yoga Mat, 5 mm
+  slug: boldfit-butterfly-yoga-mat-5mm
+  theme: 'New Year resolution: stretch every morning'
+  hook: A mat that unrolls flat sounds boring, until curled edges trip up every sunrise stretch. Is 5 mm the sweet
+    spot?
+  summary: Manufacturer lists a 183 x 61 cm natural PU rubber mat, 5 mm cushioning, alignment lines, anti-slip base
+    and carry strap. Designed for regular yoga and floor exercise at home.
+  who_buy: Home yoga beginners who need knee and wrist cushioning with standing stability.
+  who_skip: Anyone who prefers a very soft thick mat for floor-only exercise, or a thin travel mat.
+  drawbacks:
+  - PU rubber needs wiping and dry storage; sweat and dust reduce grip if neglected.
+  - A full-size mat takes storage space and is heavier to carry than thin travel mats.
+  alternative: A clean cotton dhurrie or existing exercise mat works for gentle stretching.
+  need_question: Do you need this at all? Try two weeks of morning stretching on what you own first. Buy only if
+    discomfort stops you.
+  category: Fitness gear
+  score:
+    need: 24
+    value_running_cost: 18
+    reliability_warranty: 11
+    safety_ease: 13
+    evidence: 7
+  sources:
+  - https://www.boldfit.com/products/boldfit-butterfly-body-alignment-yoga-mat-black?variant=41596365209687
+  - https://www.boldfit.com/collections/yogamats
+  affiliate_link: ''
+  my_notes: ''
+  tested: false
+  status: draft
+  last_reviewed: '2026-12-29'
+- name: Borosil Klip-N-Store Rectangular Glass Container, 1.04 L
+  slug: borosil-klip-n-store-104l
+  theme: 'New Year resolution: eat home food more often'
+  hook: One glass box for rice, pasta or leftovers, with a clip-lock lid. The catch is hiding in its weight.
+  summary: Borosil catalogue lists the 1.04 L rectangular Klip-N-Store at 212 x 160 x 82 mm. Independent research
+    describes borosilicate glass with a silicone-gasket locking plastic lid, suited to one substantial meal or leftovers.
+  who_buy: Meal-prep households and office lunch carriers who reheat one main dish.
+  who_skip: Anyone carrying lunch long distances daily, where glass weight and breakage risk matter.
+  drawbacks:
+  - Glass is heavier than steel or plastic and can break if dropped.
+  - One large box does not separate dal, sabzi and rice like a multi-container tiffin.
+  alternative: Your existing steel tiffin, if it seals well, is the simpler and lighter option.
+  need_question: Do you need this at all? Only if reheating in glass or seeing contents clearly solves a real weekly
+    problem.
+  category: Home and kitchen
+  score:
+    need: 25
+    value_running_cost: 20
+    reliability_warranty: 14
+    safety_ease: 12
+    evidence: 8
+  sources:
+  - https://cpcatalogues.borosil.com/wp-content/uploads/2026/06/Colors-Range_Catalogue_2026_19052026_WOMRP_LR.pdf
+  - https://www.productpicks.in/best-glass-lunch-boxes-india-2026/
+  affiliate_link: ''
+  my_notes: ''
+  tested: false
+  status: draft
+  last_reviewed: '2026-12-29'
+- name: Portronics My Buddy K Foldable Laptop Stand
+  slug: portronics-my-buddy-k-laptop-stand
+  theme: 'New Year resolution: fix your work posture'
+  hook: Your laptop screen sits too low. This foldable stand raises it, but creates a new problem for your wrists.
+  summary: Retailer specification lists an aluminium alloy foldable stand with silicone anti-slip pads and one-year
+    manufacturer warranty. Raising the screen can make long desk sessions more comfortable when paired with separate
+    input devices.
+  who_buy: Laptop-only desk workers who can add an external keyboard and mouse.
+  who_skip: Anyone who types on the laptop keyboard all day without external devices, or needs a fixed monitor arm.
+  drawbacks:
+  - Raised laptop keyboards are awkward for long typing, so budget for a keyboard and mouse.
+  - Foldable stands can feel less rigid than fixed stands with heavier laptops.
+  alternative: A stable stack of books raises the screen free while you test the posture change.
+  need_question: Do you need this at all? Test screen height with books for a week. Buy only if you keep the setup.
+  category: Work and ergonomics
+  score:
+    need: 26
+    value_running_cost: 20
+    reliability_warranty: 15
+    safety_ease: 12
+    evidence: 6
+  sources:
+  - https://www.bigbasket.com/pd/40297865/portronics-my-buddy-k-a-foldable-height-adjustable-aluminium-alloy-frame-laptop-stand-with-anti-slip-pads-ergonomic-overheating-protection-for-laptops-macbooks-silver-1-pc/
+  affiliate_link: ''
+  my_notes: ''
+  tested: false
+  status: draft
+  last_reviewed: '2026-12-29'
+- name: Borosil Cooltouch Stainless Steel Electric Kettle, 1 L
+  slug: borosil-cooltouch-kettle-1l
+  theme: 'Winter mornings: hot drinks without the stove'
+  hook: A cool-touch body and 1200 W heating sound perfect for winter chai. The running cost question comes first.
+  summary: Manufacturer lists 1 L capacity, 1200 W power, double-wall cool-touch stainless steel body, 1.2 m cord
+    and one-year warranty against manufacturing defects.
+  who_buy: Small households making tea, coffee or instant food several times a day in winter.
+  who_skip: Homes that rarely boil water, or anyone expecting it to replace a stove for cooking.
+  drawbacks:
+  - Electric kettles need regular descaling in hard-water areas.
+  - Boiling a full litre for one cup wastes electricity; fill only what you need.
+  alternative: A stove-top kettle you already own has no new purchase or repair cost.
+  need_question: Do you need this at all? Count your daily boils for a week. Occasional use rarely justifies another
+    appliance.
+  category: Home and kitchen
+  score:
+    need: 23
+    value_running_cost: 17
+    reliability_warranty: 15
+    safety_ease: 13
+    evidence: 8
+  sources:
+  - https://myborosil.com/products/cooltouch-ss-electric-kettle-1l
+  affiliate_link: ''
+  my_notes: ''
+  tested: false
+  status: draft
+  last_reviewed: '2026-12-29'
+- name: Cello Stack Lock Storage Container Set, 9 Pieces
+  slug: cello-stack-lock-storage-set-9
+  theme: 'New Year resolution: organise the kitchen'
+  hook: Nine stackable jars promise a calm pantry. Will matching containers change habits, or just hide the clutter
+    neatly?
+  summary: Retailer specification lists nine glass storage jars in three sizes with four-sided click-lock airtight
+    lids for dry food, pulses and spices. No manufacturer warranty was listed.
+  who_buy: Households decanting staples into visible, stackable pantry storage.
+  who_skip: Anyone short on shelf depth, or who prefers steel containers for daily rough use.
+  drawbacks:
+  - Glass jars are heavy when full and lids are the weak point over time.
+  - Buying a full set before measuring shelves often leaves sizes unused.
+  alternative: Reuse clean glass jars you already have and label them; organisation is a habit, not a purchase.
+  need_question: Do you need this at all? Measure your shelf and count what truly needs decanting before buying
+    a set.
+  category: Home and kitchen
+  score:
+    need: 22
+    value_running_cost: 18
+    reliability_warranty: 9
+    safety_ease: 12
+    evidence: 6
+  sources:
+  - https://www.bigbasket.com/pd/40360472/cello-cello-stack-lock-storage-container-set-of-9-bpa-free-air-tight-kitchen-container-set-multipurpose-storage-fridge-organiser-jar-for-dry-food-pulses-spice-900ml-450ml-1300ml-x-3-each-maroon-9-pcs/
+  affiliate_link: ''
+  my_notes: ''
+  tested: false
+  status: draft
+  last_reviewed: '2026-12-29'
