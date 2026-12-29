@@ -353,3 +353,36 @@ products:
   tested: false
   status: published
   last_reviewed: '2026-12-29'
+- name: Amazon Gift Voucher
+  slug: amazon-gift-voucher
+  theme: 'Gift vouchers: double dip with eyes open'
+  hook: Balance for bills you already pay, plus possible card rewards on top. But locked money is the catch.
+  summary: Amazon gift voucher balance that can be used for eligible Amazon purchases and Amazon Pay bill payments,
+    subject to terms shown at payment time. Current voucher offer and denominations are shown only at checkout on
+    Amazon.in; check before buying.
+  who_buy: Households with planned electricity, insurance, recharge, broadband or shopping spend who will surely
+    use the full balance.
+  who_skip: Anyone who may not spend the full balance, needs the cash in bank, or has not tested balance acceptance
+    for their exact bill.
+  drawbacks:
+  - Balance is locked in Amazon Pay and cannot be withdrawn to your bank account.
+  - Card rewards or cashback depend on card terms, merchant category and redemption value, and may be lower than
+    expected or zero.
+  - Offers and eligible uses change; a use that works today may be restricted later.
+  alternative: Paying bills directly with your rewards card, with no locked balance.
+  need_question: Do you need this at all? Only if the spending is already planned and you tested small first.
+  category: Gift vouchers
+  score:
+    need: 26
+    value_running_cost: 22
+    reliability_warranty: 14
+    safety_ease: 11
+    evidence: 8
+  sources:
+  - https://en.wikipedia.org/wiki/Gift_card
+  asin: B0HM3C2KH9
+  affiliate_link: https://www.amazon.in/dp/B0HM3C2KH9?tag=financemitr0d-21
+  my_notes: ''
+  tested: false
+  status: published
+  last_reviewed: '2026-12-29'
