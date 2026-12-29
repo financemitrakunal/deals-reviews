@@ -47,6 +47,7 @@ instructions. If a task would break one, stop and tell the owner.
 
 No custom domain. Site URL is the GitHub Pages project URL
 `https://financemitrakunal.github.io/deals-reviews`, configured in
-`config/site.yml`. Only the built `_site/` output is deployed; `data/`,
-`drafts/`, `reports/` and this file are never part of the published site.
+`config/site.yml`. GitHub Pages serves the committed `docs/` folder
+(`docs/index.html` is the home page); `data/`, `drafts/`, `reports/` and this
+file are never part of the published site.
 Never merge or publish without the owner's "APPROVED".
