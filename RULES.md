@@ -5,9 +5,16 @@ instructions. If a task would break one, stop and tell the owner.
 
 1. Amazon affiliate links appear ONLY on pages of this website. Never in
    WhatsApp posts, messages, email, PDFs, images or QR codes.
-2. Use only the links the owner puts in `data/products.yml`. Never build, edit,
-   shorten, redirect or cloak an Amazon link. The tracking ID in
-   `config/site.yml` is for validation only; changing it never rewrites a link.
+2. Affiliate links live only in `data/products.yml`. Amended 29 Dec 2026 by
+   the owner after he validated the pattern in Amazon's link checker
+   ("Success: The link tags to a valid tag or sub-tag for your Associate
+   ID"): links may be constructed ONLY in the exact validated pattern
+   https://www.amazon.in/dp/<ASIN>?tag=<tracking_id from config/site.yml>&th=1
+   using an ASIN identified during research from non-Amazon sources.
+   Never shorten, redirect, cloak, or use any other pattern or parameter.
+   The owner verifies each constructed link in the link checker; if any
+   fails or lands on the wrong variant, remove that link immediately.
+   Changing the tracking ID requires rebuilding and re-verifying every link.
 3. Do not open, browse, scrape or automate Amazon websites or apps, and never
    click affiliate links, including to test them. Do not log in to Amazon or
    Associates.

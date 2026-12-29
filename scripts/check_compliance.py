@@ -149,6 +149,8 @@ def main():
                     errors.append(f"{rel}: affiliate link text must say Amazon.in")
                 # "(paid link)" must sit beside the link
                 idx = raw.find(f'href="{href}"')
+                if idx < 0:
+                    idx = raw.find("href=\"" + href.replace("&", "&amp;") + "\"")
                 window = raw[idx: idx + len(href) + 300] if idx >= 0 else ""
                 if "(paid link)" not in window:
                     errors.append(f"{rel}: affiliate link missing adjacent (paid link)")

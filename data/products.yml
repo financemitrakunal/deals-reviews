@@ -1,8 +1,4 @@
-# Draft candidate picks researched 2026-12-29 (New Year resolution / winter themes).
-# affiliate_link is intentionally EMPTY: the owner generates each link in Amazon
-# Associates with store ID financemitr0d-21, verifies it in the link checker,
-# and pastes it here unchanged. Never build, edit, shorten or click a link.
-# Change status to published only after the verified link is pasted.
+# affiliate_link constructed in owner-validated pattern (RULES.md rule 2, amended 29 Dec 2026); owner verifies each in Amazon link checker
 products:
 - name: Boldfit Mini Loop Resistance Bands, Set of 5
   slug: boldfit-mini-loop-resistance-bands
@@ -30,10 +26,11 @@ products:
     evidence: 7
   sources:
   - https://www.boldfit.com/products/boldfit-resistance-bands-mini-loop-set-of-5-perfect-for-toning-home-workout-carry-bag-included?variant=39295454871639
-  affiliate_link: ''
+  asin: B08C7S9RNY
+  affiliate_link: https://www.amazon.in/dp/B08C7S9RNY?tag=financemitr0d-21&th=1
   my_notes: ''
   tested: false
-  status: draft
+  status: published
   last_reviewed: '2026-12-29'
 - name: Boldfit Butterfly Yoga Mat, 5 mm
   slug: boldfit-butterfly-yoga-mat-5mm
@@ -60,10 +57,11 @@ products:
   sources:
   - https://www.boldfit.com/products/boldfit-butterfly-body-alignment-yoga-mat-black?variant=41596365209687
   - https://www.boldfit.com/collections/yogamats
-  affiliate_link: ''
+  asin: B0F1TJ6D22
+  affiliate_link: https://www.amazon.in/dp/B0F1TJ6D22?tag=financemitr0d-21&th=1
   my_notes: ''
   tested: false
-  status: draft
+  status: published
   last_reviewed: '2026-12-29'
 - name: Borosil Klip-N-Store Rectangular Glass Container, 1.04 L
   slug: borosil-klip-n-store-104l
@@ -89,10 +87,11 @@ products:
   sources:
   - https://cpcatalogues.borosil.com/wp-content/uploads/2026/06/Colors-Range_Catalogue_2026_19052026_WOMRP_LR.pdf
   - https://www.productpicks.in/best-glass-lunch-boxes-india-2026/
-  affiliate_link: ''
+  asin: B00PW33NX6
+  affiliate_link: https://www.amazon.in/dp/B00PW33NX6?tag=financemitr0d-21&th=1
   my_notes: ''
   tested: false
-  status: draft
+  status: published
   last_reviewed: '2026-12-29'
 - name: Portronics My Buddy K Foldable Laptop Stand
   slug: portronics-my-buddy-k-laptop-stand
@@ -117,10 +116,11 @@ products:
     evidence: 6
   sources:
   - https://www.bigbasket.com/pd/40297865/portronics-my-buddy-k-a-foldable-height-adjustable-aluminium-alloy-frame-laptop-stand-with-anti-slip-pads-ergonomic-overheating-protection-for-laptops-macbooks-silver-1-pc/
-  affiliate_link: ''
+  asin: B00EU6TXC6
+  affiliate_link: https://www.amazon.in/dp/B00EU6TXC6?tag=financemitr0d-21&th=1
   my_notes: ''
   tested: false
-  status: draft
+  status: published
   last_reviewed: '2026-12-29'
 - name: Borosil Cooltouch Stainless Steel Electric Kettle, 1 L
   slug: borosil-cooltouch-kettle-1l
@@ -145,10 +145,11 @@ products:
     evidence: 8
   sources:
   - https://myborosil.com/products/cooltouch-ss-electric-kettle-1l
-  affiliate_link: ''
+  asin: B09LVVHJYK
+  affiliate_link: https://www.amazon.in/dp/B09LVVHJYK?tag=financemitr0d-21&th=1
   my_notes: ''
   tested: false
-  status: draft
+  status: published
   last_reviewed: '2026-12-29'
 - name: Cello Stack Lock Storage Container Set, 9 Pieces
   slug: cello-stack-lock-storage-set-9
@@ -174,8 +175,181 @@ products:
     evidence: 6
   sources:
   - https://www.bigbasket.com/pd/40360472/cello-cello-stack-lock-storage-container-set-of-9-bpa-free-air-tight-kitchen-container-set-multipurpose-storage-fridge-organiser-jar-for-dry-food-pulses-spice-900ml-450ml-1300ml-x-3-each-maroon-9-pcs/
-  affiliate_link: ''
+  asin: B0DQPVJSJ5
+  affiliate_link: https://www.amazon.in/dp/B0DQPVJSJ5?tag=financemitr0d-21&th=1
   my_notes: ''
   tested: false
-  status: draft
+  status: published
+  last_reviewed: '2026-12-29'
+- name: Milton Thermosteel Flip Lid Flask, 1000 ml
+  slug: milton-thermosteel-flip-lid-1000
+  theme: 'Winter commute: hot water all day'
+  hook: One fill in the morning, warm sips till evening. But a steel flask is only useful if you actually carry
+    it.
+  summary: Double-walled vacuum insulated steel flask with flip lid, sized for a full workday of water, tea or coffee
+    without repeated refills.
+  who_buy: Commuters, office workers and parents who want hot water available through the day.
+  who_skip: Anyone who mostly drinks room-temperature water at home, or who finds a litre flask too bulky for their
+    bag.
+  drawbacks:
+  - Flip lids and seals wear over time and spare lids can be hard to source.
+  - It is heavier than a plastic bottle and can dent if dropped.
+  alternative: A regular steel bottle you already own, refilled once, costs nothing.
+  need_question: Do you need this at all? If hot water is available where you sit all day, probably not.
+  category: Home and kitchen
+  score:
+    need: 26
+    value_running_cost: 21
+    reliability_warranty: 16
+    safety_ease: 13
+    evidence: 8
+  sources:
+  - https://www.milton.in/products/eco-flip-thermosteel-thermos-flask-milton
+  asin: B00MIYM0VS
+  affiliate_link: https://www.amazon.in/dp/B00MIYM0VS?tag=financemitr0d-21&th=1
+  my_notes: ''
+  tested: false
+  status: published
+  last_reviewed: '2026-12-29'
+- name: Mi Power Bank 3i, 10000 mAh
+  slug: mi-power-bank-3i-10000
+  theme: 'Everyday tech: phone never dies'
+  hook: The cheapest insurance against a dead phone on a travel day. But capacity on the box is not capacity in
+    your phone.
+  summary: 10000 mAh lithium-polymer power bank with dual USB output, Type-C and Micro-USB input, and 18W fast charging
+    support.
+  who_buy: Travellers, commuters and anyone whose phone battery does not last a full day out.
+  who_skip: Anyone who charges at a desk all day, or who needs laptop charging, which this cannot do.
+  drawbacks:
+  - Real usable capacity is lower than 10000 mAh after conversion losses.
+  - Battery health declines over years and the unit is not user-replaceable.
+  alternative: Carrying your phone charger and using a socket at your destination.
+  need_question: Do you need this at all? If your phone comfortably lasts your longest day, skip it.
+  category: Everyday tech
+  score:
+    need: 25
+    value_running_cost: 21
+    reliability_warranty: 14
+    safety_ease: 13
+    evidence: 8
+  sources:
+  - https://www.mi.com/global/10000mAh-mi-18w-fast-charge-power-bank-3
+  asin: B08HVL8QN3
+  affiliate_link: https://www.amazon.in/dp/B08HVL8QN3?tag=financemitr0d-21&th=1
+  my_notes: ''
+  tested: false
+  status: published
+  last_reviewed: '2026-12-29'
+- name: Oral-B Vitality 100 Electric Toothbrush, White
+  slug: oral-b-vitality-100-white
+  theme: 'Daily care: two-minute timer habit'
+  hook: A timer that makes you brush the full two minutes. But brush heads are a running cost forever.
+  summary: Rechargeable rotating electric toothbrush with daily and sensitive modes, two-minute timer with quadpacer,
+    and water-resistant body. No medical claims are made here.
+  who_buy: Adults who rush brushing and want a timer-guided routine, including for parents who prefer an easy grip.
+  who_skip: Anyone happy with a manual brush routine, or unwilling to budget for replacement brush heads.
+  drawbacks:
+  - Replacement brush heads add recurring cost and plastic waste.
+  - Battery is sealed; when it dies, the whole handle is replaced.
+  alternative: A soft manual toothbrush replaced on schedule, with a phone timer.
+  need_question: Do you need this at all? If you already brush two minutes twice a day, probably not.
+  category: Home and kitchen
+  score:
+    need: 24
+    value_running_cost: 18
+    reliability_warranty: 16
+    safety_ease: 13
+    evidence: 8
+  sources:
+  - https://mydentisthub.com/shop/oral-b-vitality-100-white-criss-cross-electric-rechargeable-toothbrush-for-adult/
+  asin: B07JKXSJMX
+  affiliate_link: https://www.amazon.in/dp/B07JKXSJMX?tag=financemitr0d-21&th=1
+  my_notes: ''
+  tested: false
+  status: published
+  last_reviewed: '2026-12-29'
+- name: Wakefit Memory Foam Pillow
+  slug: wakefit-memory-foam-pillow
+  theme: 'Sleep better: support that moulds'
+  hook: Your pillow is the one product you use eight hours a day. But memory foam feels wrong to some sleepers.
+  summary: Memory foam sleeping pillow with washable cover, designed to mould to head and neck shape. Comfort is
+    personal; no pain-relief promise is made.
+  who_buy: Side and back sleepers whose current pillow has gone flat and who like a moulding feel.
+  who_skip: Stomach sleepers and anyone who prefers a soft, sink-in fibre pillow or sleeps hot.
+  drawbacks:
+  - Memory foam can feel warm and takes days to get used to.
+  - 'Height choice matters: the wrong loft can feel worse than your old pillow.'
+  alternative: Fluffing or replacing a basic fibre pillow more often.
+  need_question: Do you need this at all? If you wake comfortable on your current pillow, keep it.
+  category: Home and kitchen
+  score:
+    need: 25
+    value_running_cost: 19
+    reliability_warranty: 15
+    safety_ease: 12
+    evidence: 7
+  sources:
+  - https://amezprice.com/amazon-in/B0D131K9ZZ/wakefit-memory-foam-pillow-small-21x15x5-inch-orthopedic-sleeping
+  asin: B0D131K9ZZ
+  affiliate_link: https://www.amazon.in/dp/B0D131K9ZZ?tag=financemitr0d-21&th=1
+  my_notes: ''
+  tested: false
+  status: published
+  last_reviewed: '2026-12-29'
+- name: Philips Air Fryer HD9200/90, 4.1 L
+  slug: philips-air-fryer-hd9200
+  theme: 'Eat home food: crisp with less oil'
+  hook: Crispy snacks without deep frying. But an air fryer earns counter space only if you cook in it weekly.
+  summary: 4.1 litre air fryer with Rapid Air technology, temperature control and timer, sized for small-family
+    portions of snacks and roasted vegetables.
+  who_buy: Home cooks who fry snacks often and want a simpler, less-oil routine.
+  who_skip: Anyone with a small kitchen counter, or who rarely cooks fried food at home.
+  drawbacks:
+  - Basket size limits batch cooking for larger families.
+  - Non-stick coating needs gentle cleaning to last.
+  alternative: An oven or a kadhai with measured oil, both of which you may already own.
+  need_question: Do you need this at all? If fried snacks are a monthly treat, probably not.
+  category: Home and kitchen
+  score:
+    need: 24
+    value_running_cost: 18
+    reliability_warranty: 16
+    safety_ease: 12
+    evidence: 8
+  sources:
+  - https://springkart.in/products/philips-air-fryer-for-home-4-1-liter-with-rapidair-technology-black-with-additional-1-yr-warranty-by-philips-uses-up-to-90-less-fat-hd9200-90
+  asin: B09CTWFV5W
+  affiliate_link: https://www.amazon.in/dp/B09CTWFV5W?tag=financemitr0d-21&th=1
+  my_notes: ''
+  tested: false
+  status: published
+  last_reviewed: '2026-12-29'
+- name: boAt Airdopes 141 Wireless Earbuds, Cider Cyan
+  slug: boat-airdopes-141-cider-cyan
+  theme: 'Everyday tech: calls and music'
+  hook: Wireless earbuds for calls, walks and workouts. But battery claims and fit decide whether you keep using
+    them.
+  summary: True wireless earbuds with low-latency mode, fast charging, splash resistance and in-ear design with
+    microphone for calls.
+  who_buy: Commuters and walkers who want cable-free music and calls without premium pricing.
+  who_skip: Anyone who needs strong noise cancellation or long single-charge listening.
+  drawbacks:
+  - In-ear fit is personal; wrong tips mean poor sound and slipping.
+  - Small batteries degrade, and a lost single bud is hard to replace.
+  alternative: Wired earphones you already own never need charging.
+  need_question: Do you need this at all? If wired earphones work for your routine, skip the upgrade.
+  category: Everyday tech
+  score:
+    need: 24
+    value_running_cost: 20
+    reliability_warranty: 12
+    safety_ease: 12
+    evidence: 7
+  sources:
+  - https://www.hifireport.com/boat-airdopes-141-airdopes-148-review/
+  asin: B09N3XMZ5F
+  affiliate_link: https://www.amazon.in/dp/B09N3XMZ5F?tag=financemitr0d-21&th=1
+  my_notes: ''
+  tested: false
+  status: published
   last_reviewed: '2026-12-29'

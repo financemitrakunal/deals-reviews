@@ -10,6 +10,7 @@ builds, edits, shortens or rewrites an Amazon link.
 """
 import argparse
 import html
+from urllib.parse import quote
 import shutil
 from pathlib import Path
 
@@ -61,7 +62,7 @@ ICONS = {
 DEFAULT_ICON = '<rect x="14" y="18" width="36" height="30" rx="5"/><path d="M14 28h36M32 18v30"/>'
 
 
-def product_cards(products):
+def product_cards(products, config=None):
     cards = []
     products = sorted(products, key=lambda x: -sum(v for v in (x.get("score") or {}).values() if isinstance(v, (int, float))))
     for rank, p in enumerate(products, 1):
@@ -107,10 +108,10 @@ def product_cards(products):
             f'<div class="deal-hover"><p>{_esc(p.get("hook"))}</p>'
             f'<p><strong>Skip if:</strong> {_esc(p.get("who_skip"))}</p></div></div>'
             '<div class="deal-body">'
-            f"{theme}<h3>{_esc(p['name'])}</h3>"
+            f"{theme}<h3><a href=\"{(config or {}).get('base_path','').rstrip('/')}/deals/{p['slug']}/\">{_esc(p['name'])}</a></h3>"
             f'<p class="meta">{_esc(p.get("category"))} · {label}</p>'
             f"<p><strong>Best for:</strong> {_esc(p.get('who_buy'))}</p>"
-            f"{details}{action}</div></article>"
+            f"{details}{action}{share_row(p, config)}</div></article>"
         )
     if not cards:
         return (
@@ -120,6 +121,39 @@ def product_cards(products):
             "need it at all. Please check back.</p></div>"
         )
     return '<div class="deal-grid">' + "".join(cards) + "</div>"
+
+def share_row(p, config):
+    if not config:
+        return ""
+    deal_url = config["site_url"].rstrip("/") + f"/deals/{p['slug']}/"
+    text = quote(f"{p['name']} - researched deal, drawbacks stated first: {deal_url}")
+    return (f'<p class="share-row"><a href="{config["base_path"].rstrip("/")}/deals/{p["slug"]}/">Read this deal</a>'
+            f'<a class="wa-share" href="https://wa.me/?text={text}" rel="nofollow">Share on WhatsApp</a></p>')
+
+
+def deal_body(p, config):
+    label = "Hands-on" if p.get("tested") else "Research-based, not tested by us"
+    score = sum(v for v in (p.get("score") or {}).values() if isinstance(v, (int, float)))
+    drawbacks = "".join(f"<li>{_esc(d)}</li>" for d in p.get("drawbacks") or [])
+    sources = "".join(f'<li><a href="{_esc(u)}" rel="nofollow">Research source</a></li>' for u in p.get("sources") or [])
+    action = ""
+    if p.get("status") == "published" and p.get("affiliate_link"):
+        link = html.escape(str(p["affiliate_link"]), quote=True)
+        action = f'<p><a class="btn" href="{link}" rel="sponsored nofollow">View on Amazon.in</a><span class="paid">(paid link)</span></p>'
+    return (
+        f'<p class="theme">{_esc(p.get("theme"))}</p>'
+        f'<p class="hook">{_esc(p.get("hook"))}</p>'
+        f'<p class="meta">{_esc(p.get("category"))} · {label} · Score {score:g} / 100</p>'
+        f"<p>{_esc(p.get('summary'))}</p>{action}"
+        f"<h2>Who should buy</h2><p>{_esc(p.get('who_buy'))}</p>"
+        f"<h2>Who should skip</h2><p>{_esc(p.get('who_skip'))}</p>"
+        f"<h2>Drawbacks</h2><ul>{drawbacks}</ul>"
+        f"<h2>Simpler alternative</h2><p>{_esc(p.get('alternative'))}</p>"
+        f"<h2>{_esc(p.get('need_question'))}</h2>"
+        f"<h2>Sources</h2><ul>{sources}</ul>{action}{share_row(p, config)}"
+        f'<p><a href="{config["base_path"].rstrip("/")}/">Back to all deals</a></p>'
+    )
+
 
 def render(config, slug, title, description, body, mode):
     base = config["base_path"].rstrip("/")
@@ -197,7 +231,7 @@ def main():
 
     config = load_yaml(ROOT / "config" / "site.yml")
     products = load_yaml(ROOT / "data" / "products.yml").get("products") or []
-    cards = product_cards(products)
+    cards = product_cards(products, config)
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -214,6 +248,17 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
         urls.append(config["site_url"].rstrip("/") + (f"/{slug}/" if slug else "/"))
+
+    for p in products:
+        if p.get("status") not in ("published", "draft"):
+            continue
+        slug = f"deals/{p['slug']}"
+        page = render(config, slug, p["name"], p.get("hook") or p.get("summary") or p["name"],
+                      deal_body(p, config), args.mode)
+        target = OUT / "deals" / p["slug"] / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page, encoding="utf-8")
+        urls.append(config["site_url"].rstrip("/") + f"/deals/{p['slug']}/")
 
     not_found = render(
         config, "404", "Page not found", "This page does not exist.",
