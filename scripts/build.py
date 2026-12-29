@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 
 PAGES = [
-    ("", "Home", "Independent product research for India: who should buy, who should skip, and whether you need it at all."),
+    ("", "Today's Deals", "New Year resolution picks researched for India: who should buy, who should skip, and whether you need it at all."),
     ("todays-picks", "Today's Picks", "Current researched picks, scored on need, running cost, reliability, safety and evidence."),
     ("reviews", "Reviews", "Research-based and hands-on product reviews with drawbacks stated plainly."),
     ("buying-guides", "Buying Guides", "How to choose well across home, work, family and everyday tech."),
@@ -49,34 +49,61 @@ def load_yaml(path):
         return yaml.safe_load(fh) or {}
 
 
+def _esc(v):
+    return html.escape(str(v or ""))
+
+
 def product_cards(products):
-    published = [p for p in products if p.get("status") == "published"]
-    if not published:
+    cards = []
+    for p in products:
+        status = p.get("status")
+        if status not in ("published", "draft"):
+            continue
+        label = "Hands-on" if p.get("tested") else "Research-based, not tested by us"
+        score = p.get("score") or {}
+        total = sum(v for v in score.values() if isinstance(v, (int, float)))
+        score_html = f'<p class="score">Our score: {total:g} / 100</p>' if score else ""
+        theme = f'<p class="theme">{_esc(p.get("theme"))}</p>' if p.get("theme") else ""
+        hook = f'<p class="hook">{_esc(p.get("hook"))}</p>' if p.get("hook") else ""
+        details = ""
+        if p.get("who_buy"):
+            drawbacks = "".join(f"<li>{_esc(d)}</li>" for d in p.get("drawbacks") or [])
+            sources = "".join(
+                f'<li><a href="{_esc(u)}" rel="nofollow">Research source</a></li>'
+                for u in p.get("sources") or []
+            )
+            details = (
+                "<details><summary>Who should buy, who should skip, and the drawbacks</summary>"
+                f"<p><strong>Who should buy:</strong> {_esc(p.get('who_buy'))}</p>"
+                f"<p><strong>Who should skip:</strong> {_esc(p.get('who_skip'))}</p>"
+                f"<p><strong>Drawbacks:</strong></p><ul>{drawbacks}</ul>"
+                f"<p><strong>Simpler alternative:</strong> {_esc(p.get('alternative'))}</p>"
+                f"<p><strong>{_esc(p.get('need_question'))}</strong></p>"
+                f"<p><strong>Sources:</strong></p><ul>{sources}</ul></details>"
+            )
+        if status == "published":
+            # affiliate_link is emitted verbatim, exactly as the owner supplied it.
+            link = html.escape(str(p["affiliate_link"]), quote=True)
+            action = (
+                f'<p><a class="btn" href="{link}" rel="sponsored nofollow">View on Amazon.in</a>'
+                '<span class="paid">(paid link)</span></p>'
+            )
+        else:
+            action = '<p class="pending">Owner review draft: affiliate link pending verification.</p>'
+        cards.append(
+            '<article class="card">'
+            f"{theme}<h3>{_esc(p['name'])}</h3>"
+            f'<p class="meta">{_esc(p.get("category"))} · {label}</p>'
+            f"{score_html}{hook}<p>{_esc(p.get('summary'))}</p>{details}{action}</article>"
+        )
+    if not cards:
         return (
             '<div class="empty"><p><strong>No picks published yet.</strong></p>'
             "<p>We publish a pick only after research is complete: who should "
             "buy, who should skip, at least two drawbacks, and whether you "
             "need it at all. Please check back.</p></div>"
         )
-    cards = []
-    for p in published:
-        label = "Hands-on" if p.get("tested") else "Research-based, not tested by us"
-        score = p.get("score") or {}
-        total = sum(v for v in score.values() if isinstance(v, (int, float)))
-        score_html = f'<p class="score">Our score: {total:g} / 100</p>' if score else ""
-        summary = html.escape(str(p.get("summary", "")))
-        # affiliate_link is emitted verbatim, exactly as the owner supplied it.
-        link = html.escape(str(p["affiliate_link"]), quote=True)
-        cards.append(
-            '<article class="card">'
-            f"<h3>{html.escape(str(p['name']))}</h3>"
-            f'<p class="meta">{html.escape(str(p.get("category", "")))} · {label}</p>'
-            f"{score_html}<p>{summary}</p>"
-            f'<p><a href="{link}" rel="sponsored nofollow">View on Amazon.in</a> '
-            "<span>(paid link)</span></p></article>"
-        )
     return "\n".join(cards)
-
 
 def render(config, slug, title, description, body, mode):
     base = config["base_path"].rstrip("/")
@@ -111,23 +138,24 @@ def render(config, slug, title, description, body, mode):
 <link rel="stylesheet" href="{base}/assets/style.css">
 </head>
 <body>
-<header class="site-header">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
 <p class="brand"><a href="{base}/">{brand}</a> <span>Deals &amp; Reviews</span></p>
-<nav>{nav}</nav>
-</header>
-<main>
+<nav aria-label="Main">{nav}</nav>
+</div></header>
+<main id="main">
 <p class="disclosure">{DISCLOSURE}</p>
 <h1>{html.escape(title)}</h1>
 {body}
 </main>
-<footer>
+<footer><div class="footer-inner">
 <p>{DISCLOSURE}</p>
 <p><a href="{base}/affiliate-disclosure/">Affiliate Disclosure</a> ·
 <a href="{base}/privacy-policy/">Privacy Policy</a> ·
 <a href="{base}/terms/">Terms</a> ·
 <a href="{base}/contact/">Contact</a></p>
 <p>Independent research. Commission never affects our ranking.</p>
-</footer>
+</div></footer>
 </body>
 </html>
 """
@@ -156,7 +184,7 @@ def main():
     urls = []
     for slug, title, description in PAGES:
         fragment = (ROOT / "content" / f"{slug or 'home'}.html").read_text(encoding="utf-8")
-        fragment = fragment.replace("{{product_cards}}", cards)
+        fragment = fragment.replace("{{product_cards}}", f'<div class="grid">{cards}</div>')
         page = render(config, slug, title, description, fragment, args.mode)
         target = OUT / slug / "index.html" if slug else OUT / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
