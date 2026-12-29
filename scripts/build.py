@@ -53,6 +53,14 @@ def _esc(v):
     return html.escape(str(v or ""))
 
 
+ICONS = {
+    "Fitness gear": '<circle cx="18" cy="32" r="9"/><circle cx="46" cy="32" r="9"/><rect x="24" y="28" width="16" height="8" rx="3"/>',
+    "Home and kitchen": '<rect x="14" y="20" width="36" height="28" rx="5"/><rect x="11" y="14" width="42" height="8" rx="4"/>',
+    "Work and ergonomics": '<rect x="14" y="16" width="36" height="24" rx="3"/><path d="M10 48h44l-4-6H14z"/>',
+}
+DEFAULT_ICON = '<rect x="14" y="18" width="36" height="30" rx="5"/><path d="M14 28h36M32 18v30"/>'
+
+
 def product_cards(products):
     cards = []
     products = sorted(products, key=lambda x: -sum(v for v in (x.get("score") or {}).values() if isinstance(v, (int, float))))
@@ -91,17 +99,18 @@ def product_cards(products):
             )
         else:
             action = ""  # no label shown; direct paid-link button appears once owner adds verified link
+        icon = ICONS.get(str(p.get("category")), DEFAULT_ICON)
         cards.append(
-            "<tr>"
-            f'<td data-label="Rank"><span class="rank">{rank}</span></td>'
-            f'<td data-label="Product">{theme}<h3>{_esc(p["name"])}</h3>'
-            f'<p class="meta">{_esc(p.get("category"))} · {label}</p>{hook}</td>'
-            f'<td data-label="Score">{score_html}</td>'
-            f'<td data-label="Best for / skip if"><p><strong>Best for:</strong> {_esc(p.get("who_buy"))}</p>'
-            f'<p><strong>Skip if:</strong> {_esc(p.get("who_skip"))}</p></td>'
-            f'<td data-label="Details"><p>{_esc(p.get("summary"))}</p>{details}</td>'
-            f'<td data-label="Link">{action}</td>'
-            "</tr>"
+            '<article class="deal-card">'
+            f'<div class="deal-media"><span class="rank">{rank}</span>{score_html}'
+            f'<svg viewBox="0 0 64 64" aria-hidden="true">{icon}</svg>'
+            f'<div class="deal-hover"><p>{_esc(p.get("hook"))}</p>'
+            f'<p><strong>Skip if:</strong> {_esc(p.get("who_skip"))}</p></div></div>'
+            '<div class="deal-body">'
+            f"{theme}<h3>{_esc(p['name'])}</h3>"
+            f'<p class="meta">{_esc(p.get("category"))} · {label}</p>'
+            f"<p><strong>Best for:</strong> {_esc(p.get('who_buy'))}</p>"
+            f"{details}{action}</div></article>"
         )
     if not cards:
         return (
@@ -110,14 +119,7 @@ def product_cards(products):
             "buy, who should skip, at least two drawbacks, and whether you "
             "need it at all. Please check back.</p></div>"
         )
-    return (
-        '<div class="table-wrap"><table class="deals-table">'
-        "<caption>Researched deals ranked by our score out of 100. Commission never affects ranking.</caption>"
-        "<thead><tr><th scope=\"col\">#</th><th scope=\"col\">Product</th>"
-        "<th scope=\"col\">Score</th><th scope=\"col\">Best for / skip if</th>"
-        "<th scope=\"col\">Why consider it, drawbacks</th><th scope=\"col\">Link</th></tr></thead>"
-        f"<tbody>{''.join(cards)}</tbody></table></div>"
-    )
+    return '<div class="deal-grid">' + "".join(cards) + "</div>"
 
 def render(config, slug, title, description, body, mode):
     base = config["base_path"].rstrip("/")
