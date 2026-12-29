@@ -1,0 +1,13 @@
+# FinanceMitraKunal deals & reviews — site configuration.
+# amazon_tracking_id is used ONLY to validate links supplied in data/products.yml.
+# It is never used to build, edit, shorten or cloak an Amazon link.
+brand: FinanceMitraKunal
+site_url: https://financemitrakunal.github.io/deals-reviews
+base_path: /deals-reviews
+hosting: github-pages
+amazon_marketplace: Amazon.in
+amazon_tracking_id: financemitra-21
+creators_api_confirmed: false
+contact_email: ""
+analytics_enabled: false
+audience: Readers in India aged 28 to 50 who want to spend less and buy well
