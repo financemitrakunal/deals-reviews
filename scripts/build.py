@@ -98,7 +98,7 @@ def product_cards(products, config=None):
             # affiliate_link is emitted verbatim, exactly as the owner supplied it.
             link = html.escape(str(p["affiliate_link"]), quote=True)
             action = (
-                f'<p><a class="btn" href="{link}" rel="sponsored nofollow">View on Amazon.in</a>'
+                f'<p><a class="btn" href="{link}" target="_blank" rel="sponsored nofollow noopener">View on Amazon.in</a>'
                 '<span class="paid">(paid link)</span></p>'
             )
         else:
@@ -142,7 +142,7 @@ def deal_body(p, config):
     action = ""
     if p.get("status") == "published" and p.get("affiliate_link"):
         link = html.escape(str(p["affiliate_link"]), quote=True)
-        action = f'<p><a class="btn" href="{link}" rel="sponsored nofollow">View on Amazon.in</a><span class="paid">(paid link)</span></p>'
+        action = f'<p><a class="btn" href="{link}" target="_blank" rel="sponsored nofollow noopener">View on Amazon.in</a><span class="paid">(paid link)</span></p>'
     return (
         f'<p class="theme">{_esc(p.get("theme"))}</p>'
         f'<p class="hook">{_esc(p.get("hook"))}</p>'
