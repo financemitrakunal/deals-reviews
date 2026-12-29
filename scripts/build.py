@@ -79,7 +79,7 @@ def product_cards(products, config=None):
         if p.get("who_buy"):
             drawbacks = "".join(f"<li>{_esc(d)}</li>" for d in p.get("drawbacks") or [])
             sources = "".join(
-                f'<li><a href="{_esc(u)}" rel="nofollow">Research source</a></li>'
+                f'<li><a href="{_esc(u)}" target="_blank" rel="nofollow noopener">Research source</a></li>'
                 for u in p.get("sources") or []
             )
             details = (
@@ -135,7 +135,7 @@ def deal_body(p, config):
     label = "Hands-on" if p.get("tested") else "Research-based, not tested by us"
     score = sum(v for v in (p.get("score") or {}).values() if isinstance(v, (int, float)))
     drawbacks = "".join(f"<li>{_esc(d)}</li>" for d in p.get("drawbacks") or [])
-    sources = "".join(f'<li><a href="{_esc(u)}" rel="nofollow">Research source</a></li>' for u in p.get("sources") or [])
+    sources = "".join(f'<li><a href="{_esc(u)}" target="_blank" rel="nofollow noopener">Research source</a></li>' for u in p.get("sources") or [])
     action = ""
     if p.get("status") == "published" and p.get("affiliate_link"):
         link = html.escape(str(p["affiliate_link"]), quote=True)
