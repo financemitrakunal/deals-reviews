@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 
 PAGES = [
-    ("", "Home", "Independent product research for India: who should buy, who should skip, and whether you need it at all."),
+    ("", "Today's Deals", "New Year resolution picks researched for India: who should buy, who should skip, and whether you need it at all."),
     ("todays-picks", "Today's Picks", "Current researched picks, scored on need, running cost, reliability, safety and evidence."),
     ("reviews", "Reviews", "Research-based and hands-on product reviews with drawbacks stated plainly."),
     ("buying-guides", "Buying Guides", "How to choose well across home, work, family and everyday tech."),
