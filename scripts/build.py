@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Build the FinanceMitraKunal deals & reviews static site into _site/.
+
+Only _site/ is deployed. data/, drafts/, reports/ and RULES.md never publish.
+Affiliate links are copied verbatim from data/products.yml; this script never
+builds, edits, shortens or rewrites an Amazon link.
+"""
+import argparse
+import html
+import shutil
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "_site"
+DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
+
+PAGES = [
+    ("", "Home", "Independent product research for India: who should buy, who should skip, and whether you need it at all."),
+    ("todays-picks", "Today's Picks", "Current researched picks, scored on need, running cost, reliability, safety and evidence."),
+    ("reviews", "Reviews", "Research-based and hands-on product reviews with drawbacks stated plainly."),
+    ("buying-guides", "Buying Guides", "How to choose well across home, work, family and everyday tech."),
+    ("saving-tips", "Saving Tips", "Practical ways to spend less and buy well, without hype."),
+    ("about", "About", "About FinanceMitraKunal Deals & Reviews."),
+    ("how-we-choose", "How We Choose", "Our scoring method and editorial independence rules."),
+    ("affiliate-disclosure", "Affiliate Disclosure", "How affiliate links work on this website."),
+    ("privacy-policy", "Privacy Policy", "What this website does and does not collect."),
+    ("terms", "Terms", "Terms of use for this website."),
+    ("contact", "Contact", "Contact FinanceMitraKunal Deals & Reviews."),
+]
+
+NAV = [
+    ("", "Home"),
+    ("todays-picks", "Today's Picks"),
+    ("reviews", "Reviews"),
+    ("buying-guides", "Buying Guides"),
+    ("saving-tips", "Saving Tips"),
+    ("about", "About"),
+    ("how-we-choose", "How We Choose"),
+    ("contact", "Contact"),
+]
+
+
+def load_yaml(path):
+    with open(path, encoding="utf-8") as fh:
+        return yaml.safe_load(fh) or {}
+
+
+def product_cards(products):
+    published = [p for p in products if p.get("status") == "published"]
+    if not published:
+        return (
+            '<div class="empty"><p><strong>No picks published yet.</strong></p>'
+            "<p>We publish a pick only after research is complete: who should "
+            "buy, who should skip, at least two drawbacks, and whether you "
+            "need it at all. Please check back.</p></div>"
+        )
+    cards = []
+    for p in published:
+        label = "Hands-on" if p.get("tested") else "Research-based, not tested by us"
+        score = p.get("score") or {}
+        total = sum(v for v in score.values() if isinstance(v, (int, float)))
+        score_html = f'<p class="score">Our score: {total:g} / 100</p>' if score else ""
+        summary = html.escape(str(p.get("summary", "")))
+        # affiliate_link is emitted verbatim, exactly as the owner supplied it.
+        link = html.escape(str(p["affiliate_link"]), quote=True)
+        cards.append(
+            '<article class="card">'
+            f"<h3>{html.escape(str(p['name']))}</h3>"
+            f'<p class="meta">{html.escape(str(p.get("category", "")))} · {label}</p>'
+            f"{score_html}<p>{summary}</p>"
+            f'<p><a href="{link}" rel="sponsored nofollow">View on Amazon.in</a> '
+            "<span>(paid link)</span></p></article>"
+        )
+    return "\n".join(cards)
+
+
+def render(config, slug, title, description, body, mode):
+    base = config["base_path"].rstrip("/")
+    brand = html.escape(config["brand"])
+    canonical = config["site_url"].rstrip("/") + (f"/{slug}/" if slug else "/")
+    robots = '<meta name="robots" content="noindex,nofollow">' if mode == "draft" else ""
+    nav = "\n".join(
+        f'<a href="{base}/{s}/">{label}</a>' if s else f'<a href="{base}/">{label}</a>'
+        for s, label in NAV
+    )
+    email = (config.get("contact_email") or "").strip()
+    contact_block = (
+        f'<p>Email: <a href="mailto:{html.escape(email)}">{html.escape(email)}</a></p>'
+        if email
+        else "<p>Contact email will be added before launch.</p>"
+    )
+    body = (
+        body.replace("{{brand}}", brand)
+        .replace("{{site_url}}", config["site_url"].rstrip("/"))
+        .replace("{{base_path}}", base)
+        .replace("{{contact_block}}", contact_block)
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)} | {brand} Deals &amp; Reviews</title>
+<meta name="description" content="{html.escape(description)}">
+<link rel="canonical" href="{canonical}">
+{robots}
+<link rel="stylesheet" href="{base}/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+<p class="brand"><a href="{base}/">{brand}</a> <span>Deals &amp; Reviews</span></p>
+<nav>{nav}</nav>
+</header>
+<main>
+<p class="disclosure">{DISCLOSURE}</p>
+<h1>{html.escape(title)}</h1>
+{body}
+</main>
+<footer>
+<p>{DISCLOSURE}</p>
+<p><a href="{base}/affiliate-disclosure/">Affiliate Disclosure</a> ·
+<a href="{base}/privacy-policy/">Privacy Policy</a> ·
+<a href="{base}/terms/">Terms</a> ·
+<a href="{base}/contact/">Contact</a></p>
+<p>Independent research. Commission never affects our ranking.</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=["draft", "production"], default="draft")
+    args = parser.parse_args()
+
+    config = load_yaml(ROOT / "config" / "site.yml")
+    products = load_yaml(ROOT / "data" / "products.yml").get("products") or []
+    cards = product_cards(products)
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "assets").mkdir(parents=True)
+    shutil.copy(ROOT / "assets" / "style.css", OUT / "assets" / "style.css")
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+
+    urls = []
+    for slug, title, description in PAGES:
+        fragment = (ROOT / "content" / f"{slug or 'home'}.html").read_text(encoding="utf-8")
+        fragment = fragment.replace("{{product_cards}}", cards)
+        page = render(config, slug, title, description, fragment, args.mode)
+        target = OUT / slug / "index.html" if slug else OUT / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page, encoding="utf-8")
+        urls.append(config["site_url"].rstrip("/") + (f"/{slug}/" if slug else "/"))
+
+    not_found = render(
+        config, "404", "Page not found", "This page does not exist.",
+        "<p>The page you are looking for does not exist. "
+        f'<a href="{config["base_path"].rstrip("/")}/">Go to the home page</a>.</p>',
+        args.mode,
+    )
+    (OUT / "404.html").write_text(not_found, encoding="utf-8")
+
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sitemap += [f"<url><loc>{u}</loc></url>" for u in urls]
+    sitemap.append("</urlset>")
+    (OUT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {config['site_url'].rstrip('/')}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    print(f"Built {len(PAGES)} pages into _site/ ({args.mode} mode)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,23 @@
+# Products are added ONLY by the site owner.
+# affiliate_link must be pasted exactly as supplied by Amazon Associates.
+# Never build, edit, shorten, redirect or cloak a link, and never click it to test it.
+#
+# Example shape (keep commented until real products are supplied):
+# products:
+#   - name: ""
+#     slug: ""
+#     affiliate_link: ""
+#     category: ""
+#     my_notes: ""
+#     tested: false
+#     status: draft        # draft | published
+#     summary: ""
+#     sources: []          # manufacturer / independent testing URLs
+#     score:
+#       need: 0            # /30
+#       value_running_cost: 0  # /25
+#       reliability_warranty: 0  # /20
+#       safety_ease: 0     # /15
+#       evidence: 0        # /10
+#     last_reviewed: ""
+products: []
