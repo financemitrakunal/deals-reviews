@@ -187,3 +187,25 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   .deals-table td::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.2rem; }
   .deals-table td[data-label="Rank"]::before { display: none; }
 }
+/* Trending 2026 typography + styling: Plus Jakarta Sans headings (fintech favourite),
+   Inter body (best screen readability), system fallbacks, no external font request. */
+body {
+  font-family: Inter, "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", Arial, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1, "tnum" 1;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, .brand, .deals-table th, .btn {
+  font-family: "Plus Jakarta Sans", Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+h1 { font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-weight: 750; letter-spacing: -0.02em; }
+.site-header {
+  background: linear-gradient(120deg, rgba(15,31,56,0.94), rgba(23,52,94,0.92) 62%, rgba(20,82,75,0.92));
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid rgba(114,215,196,0.35);
+}
+.table-wrap, .hero, .card, .tile { border-radius: 1.35rem; }
+.deals-table th { letter-spacing: 0.02em; }
+.score { font-variant-numeric: tabular-nums; }
+::selection { background: rgba(114,215,196,0.55); }
