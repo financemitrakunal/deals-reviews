@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 
 PAGES = [
-    ("", "Today's Deals", "New Year resolution picks researched for India: who should buy, who should skip, and whether you need it at all."),
-    ("todays-picks", "Today's Picks", "Current researched picks, scored on need, running cost, reliability, safety and evidence."),
+    ("", "Today's Deals", "Today's researched deals in India: New Year resolution picks for home, fitness, kitchen and work, ranked by score with drawbacks, who should buy and who should skip."),
+    ("todays-picks", "Today's Picks", "Today's researched product picks in India, compared in a table by score, best use, drawbacks and running cost. No copied prices or ratings."),
     ("reviews", "Reviews", "Research-based and hands-on product reviews with drawbacks stated plainly."),
     ("buying-guides", "Buying Guides", "How to choose well across home, work, family and everyday tech."),
     ("saving-tips", "Saving Tips", "Practical ways to spend less and buy well, without hype."),
@@ -55,14 +55,15 @@ def _esc(v):
 
 def product_cards(products):
     cards = []
-    for p in products:
+    products = sorted(products, key=lambda x: -sum(v for v in (x.get("score") or {}).values() if isinstance(v, (int, float))))
+    for rank, p in enumerate(products, 1):
         status = p.get("status")
         if status not in ("published", "draft"):
             continue
         label = "Hands-on" if p.get("tested") else "Research-based, not tested by us"
         score = p.get("score") or {}
         total = sum(v for v in score.values() if isinstance(v, (int, float)))
-        score_html = f'<p class="score">Our score: {total:g} / 100</p>' if score else ""
+        score_html = f'<span class="score">{total:g} / 100</span>' if score else ""
         theme = f'<p class="theme">{_esc(p.get("theme"))}</p>' if p.get("theme") else ""
         hook = f'<p class="hook">{_esc(p.get("hook"))}</p>' if p.get("hook") else ""
         details = ""
@@ -89,12 +90,18 @@ def product_cards(products):
                 '<span class="paid">(paid link)</span></p>'
             )
         else:
-            action = '<p class="pending">Owner review draft: affiliate link pending verification.</p>'
+            action = ""  # no label shown; direct paid-link button appears once owner adds verified link
         cards.append(
-            '<article class="card">'
-            f"{theme}<h3>{_esc(p['name'])}</h3>"
-            f'<p class="meta">{_esc(p.get("category"))} · {label}</p>'
-            f"{score_html}{hook}<p>{_esc(p.get('summary'))}</p>{details}{action}</article>"
+            "<tr>"
+            f'<td data-label="Rank"><span class="rank">{rank}</span></td>'
+            f'<td data-label="Product">{theme}<h3>{_esc(p["name"])}</h3>'
+            f'<p class="meta">{_esc(p.get("category"))} · {label}</p>{hook}</td>'
+            f'<td data-label="Score">{score_html}</td>'
+            f'<td data-label="Best for / skip if"><p><strong>Best for:</strong> {_esc(p.get("who_buy"))}</p>'
+            f'<p><strong>Skip if:</strong> {_esc(p.get("who_skip"))}</p></td>'
+            f'<td data-label="Details"><p>{_esc(p.get("summary"))}</p>{details}</td>'
+            f'<td data-label="Link">{action}</td>'
+            "</tr>"
         )
     if not cards:
         return (
@@ -103,7 +110,14 @@ def product_cards(products):
             "buy, who should skip, at least two drawbacks, and whether you "
             "need it at all. Please check back.</p></div>"
         )
-    return "\n".join(cards)
+    return (
+        '<div class="table-wrap"><table class="deals-table">'
+        "<caption>Researched deals ranked by our score out of 100. Commission never affects ranking.</caption>"
+        "<thead><tr><th scope=\"col\">#</th><th scope=\"col\">Product</th>"
+        "<th scope=\"col\">Score</th><th scope=\"col\">Best for / skip if</th>"
+        "<th scope=\"col\">Why consider it, drawbacks</th><th scope=\"col\">Link</th></tr></thead>"
+        f"<tbody>{''.join(cards)}</tbody></table></div>"
+    )
 
 def render(config, slug, title, description, body, mode):
     base = config["base_path"].rstrip("/")
@@ -134,6 +148,14 @@ def render(config, slug, title, description, body, mode):
 <title>{html.escape(title)} | {brand} Deals &amp; Reviews</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{html.escape(title)} | {brand} Deals &amp; Reviews">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:url" content="{canonical}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{html.escape(title)} | {brand} Deals &amp; Reviews">
+<meta name="twitter:description" content="{html.escape(description)}">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"{html.escape(title)}","description":"{html.escape(description)}","url":"{canonical}","isPartOf":{{"@type":"WebSite","name":"{brand} Deals & Reviews"}}}}</script>
 {robots}
 <link rel="stylesheet" href="{base}/assets/style.css">
 </head>
@@ -184,7 +206,7 @@ def main():
     urls = []
     for slug, title, description in PAGES:
         fragment = (ROOT / "content" / f"{slug or 'home'}.html").read_text(encoding="utf-8")
-        fragment = fragment.replace("{{product_cards}}", f'<div class="grid">{cards}</div>')
+        fragment = fragment.replace("{{product_cards}}", cards)
         page = render(config, slug, title, description, fragment, args.mode)
         target = OUT / slug / "index.html" if slug else OUT / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)

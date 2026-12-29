@@ -130,8 +130,9 @@ def main():
         for pattern, label in BANNED_PATTERNS:
             if re.search(pattern, raw, re.IGNORECASE):
                 errors.append(f"{rel}: banned content found: {label}")
-        if "<script" in raw.lower():
-            errors.append(f"{rel}: script tag found (no trackers / no JS policy)")
+        for m in re.finditer(r"<script([^>]*)>", raw, re.IGNORECASE):
+            if 'type="application/ld+json"' not in m.group(1):
+                errors.append(f"{rel}: non-schema script tag found (no trackers / no JS policy)")
 
         anchors = AnchorParser()
         anchors.feed(raw)
