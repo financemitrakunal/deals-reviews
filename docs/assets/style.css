@@ -321,3 +321,4 @@ h1, h2, h3, p, li { color: var(--ink); }
   width: 2.5rem; height: 2.5rem; z-index: 1;
   fill: none; stroke: rgba(114,215,196,0.95); stroke-width: 3;
 }
+.deal-card:hover .deal-media svg, .deal-card:focus-within .deal-media svg { transform: translateX(-50%) scale(1.1); }
