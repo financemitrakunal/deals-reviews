@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://financemitrakunal.github.io/deals-reviews/sitemap.xml

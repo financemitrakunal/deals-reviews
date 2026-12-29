@@ -17,7 +17,6 @@ from urllib.parse import parse_qs, urlparse
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "_site"
 DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 
 BANNED_PATTERNS = [
@@ -69,7 +68,10 @@ def load_yaml(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["draft", "production"], default="draft")
+    parser.add_argument("--site-dir", default="_site",
+                        help="built site folder to check (use docs for GitHub Pages output)")
     args = parser.parse_args()
+    SITE = (ROOT / args.site_dir).resolve()
     errors = []
 
     config = load_yaml(ROOT / "config" / "site.yml")
@@ -106,7 +108,7 @@ def main():
             errors.append(f"{where}: affiliate_link tag does not match configured tracking ID")
 
     if not SITE.exists():
-        print("FAIL: _site/ does not exist; run scripts/build.py first")
+        print(f"FAIL: {args.site_dir}/ does not exist; run scripts/build.py first")
         return 1
 
     base = config["base_path"].rstrip("/")

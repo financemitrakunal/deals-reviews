@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Build the FinanceMitraKunal deals & reviews static site into _site/.
+"""Build the FinanceMitraKunal deals & reviews static site.
 
-Only _site/ is deployed. data/, drafts/, reports/ and RULES.md never publish.
+Default output is _site/ for local checks. The committed docs/ folder is the
+GitHub Pages publishing source (Settings > Pages > Deploy from a branch >
+main > /docs), so docs/index.html is the live home page after merge.
+data/, drafts/, reports/ and RULES.md are never copied into the output.
 Affiliate links are copied verbatim from data/products.yml; this script never
 builds, edits, shortens or rewrites an Amazon link.
 """
@@ -13,7 +16,6 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "_site"
 DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 
 PAGES = [
@@ -134,7 +136,12 @@ def render(config, slug, title, description, body, mode):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["draft", "production"], default="draft")
+    parser.add_argument("--output", default="_site",
+                        help="output folder inside the repo (use docs for GitHub Pages)")
     args = parser.parse_args()
+    OUT = (ROOT / args.output).resolve()
+    if OUT == ROOT or ROOT not in OUT.parents:
+        raise SystemExit("output must be a folder inside the repo")
 
     config = load_yaml(ROOT / "config" / "site.yml")
     products = load_yaml(ROOT / "data" / "products.yml").get("products") or []
@@ -173,7 +180,7 @@ def main():
         f"User-agent: *\nAllow: /\nSitemap: {config['site_url'].rstrip('/')}/sitemap.xml\n",
         encoding="utf-8",
     )
-    print(f"Built {len(PAGES)} pages into _site/ ({args.mode} mode)")
+    print(f"Built {len(PAGES)} pages into {args.output}/ ({args.mode} mode)")
 
 
 if __name__ == "__main__":
