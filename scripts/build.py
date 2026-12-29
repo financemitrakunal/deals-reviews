@@ -111,7 +111,7 @@ def product_cards(products, config=None):
             f"{theme}<h3><a href=\"{(config or {}).get('base_path','').rstrip('/')}/deals/{p['slug']}/\">{_esc(p['name'])}</a></h3>"
             f'<p class="meta">{_esc(p.get("category"))} · {label}</p>'
             f"<p><strong>Best for:</strong> {_esc(p.get('who_buy'))}</p>"
-            f"{details}{action}{share_row(p, config)}</div></article>"
+            f"{action}{details}{share_row(p, config)}</div></article>"
         )
     if not cards:
         return (
