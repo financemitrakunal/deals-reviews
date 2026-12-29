@@ -89,7 +89,7 @@ def product_cards(products):
                 '<span class="paid">(paid link)</span></p>'
             )
         else:
-            action = '<p class="pending">Owner review draft: affiliate link pending verification.</p>'
+            action = ""  # no label shown; direct paid-link button appears once owner adds verified link
         cards.append(
             '<article class="card">'
             f"{theme}<h3>{_esc(p['name'])}</h3>"
