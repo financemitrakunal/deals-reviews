@@ -22,6 +22,7 @@ DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 PAGES = [
     ("", "Today's Deals", "Today's researched deals in India: New Year resolution picks for home, fitness, kitchen and work, ranked by score with drawbacks, who should buy and who should skip."),
     ("todays-picks", "Today's Picks", "Today's researched product picks in India, compared in a table by score, best use, drawbacks and running cost. No copied prices or ratings."),
+    ("gift-vouchers", "Gift Vouchers", "Gift voucher deals researched with drawbacks, balance-use limits and double-dip cautions. Check current offer at checkout."),
     ("reviews", "Reviews", "Research-based and hands-on product reviews with drawbacks stated plainly."),
     ("buying-guides", "Buying Guides", "How to choose well across home, work, family and everyday tech."),
     ("saving-tips", "Saving Tips", "Practical ways to spend less and buy well, without hype."),
@@ -36,6 +37,7 @@ PAGES = [
 NAV = [
     ("", "Home"),
     ("todays-picks", "Today's Picks"),
+    ("gift-vouchers", "Gift Vouchers"),
     ("reviews", "Reviews"),
     ("buying-guides", "Buying Guides"),
     ("saving-tips", "Saving Tips"),
@@ -55,6 +57,7 @@ def _esc(v):
 
 
 ICONS = {
+    "Gift vouchers": '<rect x="10" y="18" width="44" height="30" rx="5"/><path d="M10 28h44M20 40h14"/>',
     "Fitness gear": '<circle cx="18" cy="32" r="9"/><circle cx="46" cy="32" r="9"/><rect x="24" y="28" width="16" height="8" rx="3"/>',
     "Home and kitchen": '<rect x="14" y="20" width="36" height="28" rx="5"/><rect x="11" y="14" width="42" height="8" rx="4"/>',
     "Work and ergonomics": '<rect x="14" y="16" width="36" height="24" rx="3"/><path d="M10 48h44l-4-6H14z"/>',
@@ -232,6 +235,7 @@ def main():
     config = load_yaml(ROOT / "config" / "site.yml")
     products = load_yaml(ROOT / "data" / "products.yml").get("products") or []
     cards = product_cards(products, config)
+    gv_cards = product_cards([x for x in products if x.get("category") == "Gift vouchers"], config)
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -242,7 +246,7 @@ def main():
     urls = []
     for slug, title, description in PAGES:
         fragment = (ROOT / "content" / f"{slug or 'home'}.html").read_text(encoding="utf-8")
-        fragment = fragment.replace("{{product_cards}}", cards)
+        fragment = fragment.replace("{{product_cards}}", cards).replace("{{gv_cards}}", gv_cards)
         page = render(config, slug, title, description, fragment, args.mode)
         target = OUT / slug / "index.html" if slug else OUT / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
